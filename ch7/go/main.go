@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	oidc "github.com/coreos/go-oidc"
+	oidc "github.com/coreos/go-oidc/v3/oidc"
 	"github.com/google/uuid"
 	"golang.org/x/net/context"
 	"golang.org/x/oauth2"
@@ -21,13 +21,13 @@ import (
 
 const KEYCLOAK_REALM_URL = "http://localhost:8180/realms/myrealm"
 
-var oidcProvider oidc.Provider
+var oidcProvider *oidc.Provider
 var oidcConfig oidc.Config
 var oauth2Config oauth2.Config
 var idTokenVerifier oidc.IDTokenVerifier
 
 func init() {
-	oidcProvider = *createOidcProvider(context.Background())
+	oidcProvider = createOidcProvider(context.Background())
 	oidcConfig, oauth2Config = createConfig(oidcProvider)
 	idTokenVerifier = *oidcProvider.Verifier(&oidcConfig)
 }
@@ -42,7 +42,7 @@ func createOidcProvider(ctx context.Context) *oidc.Provider {
 	return provider
 }
 
-func createConfig(provider oidc.Provider) (oidc.Config, oauth2.Config) {
+func createConfig(provider *oidc.Provider) (oidc.Config, oauth2.Config) {
 	oidcConfig := &oidc.Config{
 		ClientID: "mywebapp",
 	}
